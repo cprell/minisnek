@@ -8,8 +8,8 @@
 - Start Game (Level 2)
 - Exit Game
 - Settings (Opens other scene)
-    - Game Speed: Slow, Mid, Fast
-    - Save and Return button
+	- Game Speed: Slow, Mid, Fast
+	- Save and Return button
 
 2) Setup a project structure that I can iterate upon in future projects and use as a github template for all projects
 - I want to be able to export "systems" -> group them by folders, include all their local assets. That way you can just copy/paste them (and maybe renew guids in the new project)

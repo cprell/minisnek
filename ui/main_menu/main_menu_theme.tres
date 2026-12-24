@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://deh5oj6iur16o"]
+
+[ext_resource type="FontFile" uid="uid://c1dhiwin6yadu" path="res://shared/fonts/monogram.ttf" id="1_gh2c2"]
+
+[resource]
+default_font = ExtResource("1_gh2c2")
+default_font_size = 16
+VBoxContainer/constants/separation = 0

@@ -11,7 +11,12 @@ config_version=5
 [application]
 
 config/name="minisnek"
+run/main_scene="uid://dp04mywfpxfun"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+ButtonSfx="*uid://by0grlrwatew3"
 
 [display]
 
