@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 [autoload]
 
 ButtonSfx="*uid://by0grlrwatew3"
+LoadAndSaveSettings="*uid://c1e5sep2mfrkr"
 
 [display]
 

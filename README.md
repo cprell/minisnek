@@ -1,5 +1,8 @@
 # Minisnek
 
+TODO:
+- Change button click sounds to new Godot 4.8 -> Add it to theme, like I did with the hslider
+
 ## Goals
 1) Build a reusable main menu to iterate upon in the future in other projects
 - keep it generic as much as possible

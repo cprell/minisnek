@@ -1,8 +1,31 @@
 [gd_resource type="Theme" format=3 uid="uid://deh5oj6iur16o"]
 
+[ext_resource type="AudioStream" uid="uid://dascrty7ib5am" path="res://ui/main_menu/sfx/click_003.ogg" id="1_enj42"]
 [ext_resource type="FontFile" uid="uid://c1dhiwin6yadu" path="res://shared/fonts/monogram.ttf" id="1_gh2c2"]
+[ext_resource type="AudioStream" uid="uid://b077540gdns7k" path="res://ui/main_menu/sfx/click_002.ogg" id="2_cdeft"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_enj42"]
+random_pitch = 1.3348398
+streams_count = 2
+stream_0/stream = ExtResource("2_cdeft")
+stream_1/stream = ExtResource("1_enj42")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cdeft"]
+random_pitch = 1.3348398
+streams_count = 2
+stream_0/stream = ExtResource("2_cdeft")
+stream_1/stream = ExtResource("1_enj42")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1u1bo"]
+random_pitch = 1.3348398
+streams_count = 2
+stream_0/stream = ExtResource("1_enj42")
+stream_1/stream = ExtResource("2_cdeft")
 
 [resource]
 default_font = ExtResource("1_gh2c2")
 default_font_size = 16
+HSlider/sounds/drag_ended_sound = SubResource("AudioStreamRandomizer_enj42")
+HSlider/sounds/drag_started_sound = SubResource("AudioStreamRandomizer_cdeft")
+HSlider/sounds/value_changed_sound = SubResource("AudioStreamRandomizer_1u1bo")
 VBoxContainer/constants/separation = 0

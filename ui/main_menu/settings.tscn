@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://deh5oj6iur16o" path="res://ui/main_menu/main_menu_theme.tres" id="2_1u1bo"]
 [ext_resource type="Script" uid="uid://qnvgby7170py" path="res://ui/main_menu/button.gd" id="3_1u1bo"]
 
-[node name="Settings" type="Control" unique_id=1656700142 node_paths=PackedStringArray("back")]
+[node name="Settings" type="Control" unique_id=1656700142 node_paths=PackedStringArray("back", "speed_slider")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gc0wu")
-back = NodePath("Back")
+back = NodePath("CenterContainer/VBoxContainer/Back")
+speed_slider = NodePath("SpeedSlider")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1057286165]
 layout_mode = 1
@@ -29,7 +30,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -103.0
+offset_top = -33.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -37,6 +38,16 @@ grow_vertical = 0
 layout_mode = 2
 theme = ExtResource("2_1u1bo")
 alignment = 1
+
+[node name="Back" type="Button" parent="CenterContainer/VBoxContainer" unique_id=372240366]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_1u1bo")
+text = "Back
+"
+flat = true
+script = ExtResource("3_1u1bo")
 
 [node name="Settings" type="RichTextLabel" parent="." unique_id=1403766728]
 layout_mode = 0
@@ -49,16 +60,82 @@ text = "Settings"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Back" type="Button" parent="." unique_id=372240366]
-layout_mode = 0
-offset_left = 144.0
-offset_top = 149.0
-offset_right = 176.0
-offset_bottom = 170.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
+[node name="SpeedSlider" type="HSlider" parent="." unique_id=586700659]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.0
+offset_top = -8.0
+offset_right = 99.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2_1u1bo")
-text = "Back
-"
-flat = true
-script = ExtResource("3_1u1bo")
+max_value = 3.0
+tick_count = 4
+ticks_on_borders = true
+
+[node name="Snake Speed" type="Label" parent="SpeedSlider" unique_id=835981129]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -28.5
+offset_right = 66.0
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_1u1bo")
+text = "Snake Speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slow" type="Label" parent="SpeedSlider" unique_id=1351163629]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 12.0
+offset_right = 28.0
+offset_bottom = 41.0
+theme = ExtResource("2_1u1bo")
+text = "Slow"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Normal" type="Label" parent="SpeedSlider" unique_id=892894858]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 88.0
+offset_bottom = 41.0
+theme = ExtResource("2_1u1bo")
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fast" type="Label" parent="SpeedSlider" unique_id=1354274947]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 12.0
+offset_right = 149.0
+offset_bottom = 41.0
+theme = ExtResource("2_1u1bo")
+text = "Fast"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Oh Man" type="Label" parent="SpeedSlider" unique_id=2117221467]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 12.0
+offset_right = 210.0
+offset_bottom = 41.0
+theme = ExtResource("2_1u1bo")
+text = "Ohh..."
+horizontal_alignment = 1
+vertical_alignment = 1
