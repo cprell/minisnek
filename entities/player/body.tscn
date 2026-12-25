@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://daxuvb073qkpi"]
+
+[ext_resource type="Texture2D" uid="uid://bjjk3p0xvgdtd" path="res://entities/player/snek_body.png" id="1_ackfs"]
+
+[node name="Node2D" type="Sprite2D" unique_id=1376419468]
+texture = ExtResource("1_ackfs")

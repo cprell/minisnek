@@ -23,7 +23,6 @@ buses/gui_theme_bus=&"GUI SFX"
 
 GuiSfx="*uid://by0grlrwatew3"
 LoadAndSaveSettings="*uid://c1e5sep2mfrkr"
-NextMove="*uid://b2jjsovdhiqj1"
 
 [display]
 

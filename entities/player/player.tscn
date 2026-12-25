@@ -2,28 +2,24 @@
 
 [ext_resource type="Texture2D" uid="uid://qohdus75tav4" path="res://entities/player/snek_head.png" id="1_abrql"]
 [ext_resource type="Script" uid="uid://byfo25tf010jr" path="res://entities/player/player.gd" id="1_sglur"]
-[ext_resource type="Texture2D" uid="uid://bjjk3p0xvgdtd" path="res://entities/player/snek_body.png" id="2_sglur"]
+[ext_resource type="Texture2D" uid="uid://bjjk3p0xvgdtd" path="res://entities/player/snek_body.png" id="3_fkugw"]
+[ext_resource type="PackedScene" uid="uid://daxuvb073qkpi" path="res://entities/player/body.tscn" id="3_sglur"]
+[ext_resource type="Texture2D" uid="uid://dmua74hwl6t0t" path="res://entities/player/snek_eck.png" id="4_8fjmc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bls4j"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sglur"]
-size = Vector2(16, 16)
-
-[node name="Player" type="CharacterBody2D" unique_id=1139106605]
+[node name="Player" type="Node2D" unique_id=2138931042 node_paths=PackedStringArray("move_timer", "body_parts", "head")]
 script = ExtResource("1_sglur")
-
-[node name="CollisionShapeHead" type="CollisionShape2D" parent="." unique_id=2026181881]
-position = Vector2(-8, 0)
-shape = SubResource("RectangleShape2D_bls4j")
-
-[node name="CollisionShapeBody" type="CollisionShape2D" parent="." unique_id=1743081923]
-position = Vector2(-24, 0)
-shape = SubResource("RectangleShape2D_sglur")
+move_timer = NodePath("MoveTimer")
+body_part_scene = ExtResource("3_sglur")
+body_parts = NodePath("BodyParts")
+head = NodePath("Head")
+body_sprite = ExtResource("3_fkugw")
+corner_sprite = ExtResource("4_8fjmc")
 
 [node name="Head" type="Sprite2D" parent="." unique_id=1086801117]
+position = Vector2(112, 54)
 texture = ExtResource("1_abrql")
 
-[node name="Body" type="Sprite2D" parent="." unique_id=1416143156]
-position = Vector2(-24, 0)
-texture = ExtResource("2_sglur")
+[node name="BodyParts" type="Node2D" parent="." unique_id=2106890618]
+
+[node name="MoveTimer" type="Timer" parent="." unique_id=474981877]
+wait_time = 0.5
