@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3cnkmj834h25" path="res://ui/main_menu/settings.gd" id="1_gc0wu"]
 [ext_resource type="Theme" uid="uid://deh5oj6iur16o" path="res://ui/main_menu/main_menu_theme.tres" id="2_1u1bo"]
 [ext_resource type="Script" uid="uid://qnvgby7170py" path="res://ui/main_menu/button.gd" id="3_1u1bo"]
+[ext_resource type="Script" uid="uid://xnenxdjxtym0" path="res://ui/main_menu/h_slider.gd" id="4_o224r"]
 
 [node name="Settings" type="Control" unique_id=1656700142 node_paths=PackedStringArray("back", "speed_slider")]
 layout_mode = 3
@@ -77,6 +78,7 @@ theme = ExtResource("2_1u1bo")
 max_value = 3.0
 tick_count = 4
 ticks_on_borders = true
+script = ExtResource("4_o224r")
 
 [node name="Snake Speed" type="Label" parent="SpeedSlider" unique_id=835981129]
 layout_mode = 1

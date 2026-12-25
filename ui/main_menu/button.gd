@@ -11,11 +11,11 @@ func _ready() -> void:
 
 func _on_focus_entered():
 	if not silent:
-		ButtonSfx.get_node("Select").play()
+		GuiSfx.get_node("Select").play()
 
 
 func _on_pressed():
-	ButtonSfx.get_node("Click").play()
+	GuiSfx.get_node("Click").play()
 
 
 func grab_focus_silent():

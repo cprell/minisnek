@@ -21,7 +21,7 @@ buses/gui_theme_bus=&"GUI SFX"
 
 [autoload]
 
-ButtonSfx="*uid://by0grlrwatew3"
+GuiSfx="*uid://by0grlrwatew3"
 LoadAndSaveSettings="*uid://c1e5sep2mfrkr"
 
 [display]
