@@ -14,6 +14,8 @@ const CELL_SIZE: int = 16
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.moved.connect(_on_player_moved)
+	player.board_width = WIDTH
+	player.board_height = HEIGHT
 	spawn_apple()
 
 # TODO: Spawn apple anywhere but on the snake

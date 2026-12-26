@@ -20,6 +20,9 @@ var last_flip_v
 var snake_parts: Array[Sprite2D]
 var grow: bool = false
 
+var board_width: int
+var board_height: int
+
 signal moved
 
 
@@ -45,8 +48,15 @@ func move() -> void:
 	var old_direction: Vector2 = last_direction
 	last_direction = next_direction
 
-	# Kopf
+	# head
 	head.position += next_direction * CELL_SIZE
+
+	# optional wrap
+	
+	head.global_position.x = fposmod(head.global_position.x, board_width)
+	head.global_position.y = fposmod(head.global_position.y, board_height)
+		
+
 	head.rotation = next_direction.angle()
 	if next_direction == Vector2.LEFT:
 		head.flip_v = true

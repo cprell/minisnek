@@ -4,6 +4,8 @@ extends Control
 @export var level_2: Button
 @export var settings: Button
 @export var exit_game: Button
+@export var level_1_scene: PackedScene
+@export var level_2_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,11 +18,11 @@ func _ready() -> void:
 
 
 func _on_level_1_pressed():
-	pass
+	get_tree().change_scene_to_packed(level_1_scene)
 
 
 func _on_level_2_pressed():
-	pass
+	get_tree().change_scene_to_packed(level_2_scene)
 
 
 func _on_settings_pressed():

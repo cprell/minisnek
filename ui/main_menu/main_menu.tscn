@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bb5fjw1tc1tur" path="res://ui/main_menu/main_menu.gd" id="1_mu8pm"]
 [ext_resource type="Theme" uid="uid://deh5oj6iur16o" path="res://ui/main_menu/main_menu_theme.tres" id="1_uhj5c"]
+[ext_resource type="PackedScene" uid="uid://dfqjwdgp5pmrs" path="res://levels/level01.tscn" id="2_3c04x"]
+[ext_resource type="PackedScene" uid="uid://ci10e1gouwrck" path="res://levels/level02.tscn" id="3_joh67"]
 [ext_resource type="Script" uid="uid://qnvgby7170py" path="res://ui/main_menu/button.gd" id="3_omy8q"]
 
 [node name="MainMenu" type="Control" unique_id=1656700142 node_paths=PackedStringArray("level_1", "level_2", "settings", "exit_game")]
@@ -16,6 +18,8 @@ level_1 = NodePath("CenterContainer/VBoxContainer/Level 1")
 level_2 = NodePath("CenterContainer/VBoxContainer/Level 2")
 settings = NodePath("CenterContainer/VBoxContainer/Settings")
 exit_game = NodePath("CenterContainer/VBoxContainer/Exit Game Button")
+level_1_scene = ExtResource("2_3c04x")
+level_2_scene = ExtResource("3_joh67")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1057286165]
 layout_mode = 1
