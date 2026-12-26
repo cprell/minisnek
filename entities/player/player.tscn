@@ -16,7 +16,6 @@ body_sprite = ExtResource("3_fkugw")
 corner_sprite = ExtResource("4_8fjmc")
 
 [node name="Head" type="Sprite2D" parent="." unique_id=1086801117]
-position = Vector2(112, 54)
 texture = ExtResource("1_abrql")
 
 [node name="BodyParts" type="Node2D" parent="." unique_id=2106890618]

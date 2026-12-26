@@ -13,7 +13,14 @@ const CELL_SIZE: float = 16.0
 var last_direction: Vector2 = Vector2.RIGHT
 var next_direction: Vector2 = Vector2.RIGHT
 
+var last_tail_position
+var last_rotation
+var last_flip_v
+
 var snake_parts: Array[Sprite2D]
+var grow: bool = false
+
+signal moved
 
 
 func _ready() -> void:
@@ -71,6 +78,13 @@ func move() -> void:
 		new_rotation = old_rotation
 		new_flip_v = old_flip_v
 
+
+	last_tail_position = free_position
+	last_rotation = new_rotation
+	last_flip_v = new_flip_v
+
+	moved.emit()
+
 	# tail always normal part
 	var tail: Sprite2D = snake_parts[-1]
 	if tail.texture == corner_sprite:
@@ -83,7 +97,7 @@ func move() -> void:
 func get_corner_rotation(from: Vector2, to: Vector2) -> float:
 	# example
 	# from down, to left. left - it comes from down: -> goes up.
-	# to - from = (-1, 0) - (0, -1) = (-1, 1) => diagonally top left
+	# to - from = (-1, 0) - (0, -1) = (-1, 1) => diagonally bottom left
 	# resulting angle is 135 - (-135) = 270
 	return (to - from).angle() - deg_to_rad(-135)
 
@@ -101,3 +115,9 @@ func _input(event: InputEvent) -> void:
 func try_turn(direction: Vector2) -> void:
 	if direction != -last_direction:
 		next_direction = direction
+
+
+func grow_after_eating():
+	add_part(last_tail_position)
+	snake_parts[-1].flip_v = last_flip_v
+	snake_parts[-1].rotation = last_rotation
