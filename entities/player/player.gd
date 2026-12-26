@@ -8,8 +8,10 @@ extends Node2D
 @export var body_sprite: Texture2D
 @export var corner_sprite: Texture2D
 
-var last_direction: String = "right"
-var next_direction: String = "right"
+const CELL_SIZE: float = 16.0
+
+var last_direction: Vector2 = Vector2.RIGHT
+var next_direction: Vector2 = Vector2.RIGHT
 
 var snake_parts: Array[Sprite2D]
 
@@ -30,72 +32,72 @@ func add_part(pos: Vector2):
 	snake_parts.append(part)
 
 
-func move():
-	var free_position = head.position
-	var current_rotation = head.rotation
-	var current_direction = next_direction
-	var current_flip_v = head.flip_v
+func move() -> void:
+	var free_position: Vector2 = head.position
+	var old_direction: Vector2 = last_direction
+	last_direction = next_direction
 
-	if next_direction == "up":
-		head.rotation_degrees = -90.0
-		head.position = head.position - Vector2(0, 16.0)
-		if current_direction != last_direction:
-			snake_parts[0].texture = corner_sprite
-		last_direction = "up"
-	if next_direction == "down":
-		head.rotation_degrees = 90.0
-		head.position = head.position - Vector2(0, -16.0)
-		if current_direction != last_direction:
-			snake_parts[0].texture = corner_sprite
-			snake_parts[0].rotation = head.rotation
-		last_direction = "down"
-	if next_direction == "left":
-		head.rotation_degrees = 180
+	# Kopf
+	head.position += next_direction * CELL_SIZE
+	head.rotation = next_direction.angle()
+	if next_direction == Vector2.LEFT:
 		head.flip_v = true
-		head.position = head.position - Vector2(16.0, 0)
-		if current_direction != last_direction:
-			snake_parts[0].texture = corner_sprite
-		last_direction = "left"
-	if next_direction == "right":
-		head.rotation_degrees = 0
+	elif next_direction == Vector2.RIGHT:
 		head.flip_v = false
-		head.position = head.position + Vector2(16.0, 0)
-		if current_direction != last_direction:
-			snake_parts[0].texture = corner_sprite
-		last_direction = "right"
 
+	# first part (on turning gets a corner sprite)
+	var new_texture: Texture2D = body_sprite
+	var new_rotation: float = head.rotation
+	var new_flip_v: bool = head.flip_v
+	if next_direction != old_direction:
+		new_texture = corner_sprite
+		new_rotation = get_corner_rotation(old_direction, next_direction)
+		new_flip_v = false
 
+	# cascade the changes to the other body parts every timer tick
 	for part in snake_parts:
-		# position
-		var old_position = part.position
+		var old_position: Vector2 = part.position
+		var old_texture: Texture2D = part.texture
+		var old_rotation: float = part.rotation
+		var old_flip_v: bool = part.flip_v
+
 		part.position = free_position
+		part.texture = new_texture
+		part.rotation = new_rotation
+		part.flip_v = new_flip_v
+
 		free_position = old_position
-		# rotation
-		var old_rotation = part.rotation
-		part.rotation = current_rotation
-		current_rotation = old_rotation
-		# flip
-		var old_flip_v = part.flip_v
-		part.flip_v = current_flip_v
-		current_flip_v = old_flip_v
+		new_texture = old_texture
+		new_rotation = old_rotation
+		new_flip_v = old_flip_v
+
+	# tail always normal part
+	var tail: Sprite2D = snake_parts[-1]
+	if tail.texture == corner_sprite:
+		var to_front: Vector2 = snake_parts[-2].position - tail.position
+		tail.texture = body_sprite
+		tail.rotation = to_front.angle()
+		tail.flip_v = to_front.x < 0
 
 
-func _input(_event: InputEvent) -> void:
-	pass
-	if Input.is_action_just_pressed("up"):
-		if not last_direction == "down":
-			next_direction = "up"
+func get_corner_rotation(from: Vector2, to: Vector2) -> float:
+	# example
+	# from down, to left. left - it comes from down: -> goes up.
+	# to - from = (-1, 0) - (0, -1) = (-1, 1) => diagonally top left
+	# resulting angle is 135 - (-135) = 270
+	return (to - from).angle() - deg_to_rad(-135)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("up"):
+		try_turn(Vector2.UP)
+	elif event.is_action_pressed("down"):
+		try_turn(Vector2.DOWN)
+	elif event.is_action_pressed("left"):
+		try_turn(Vector2.LEFT)
+	elif event.is_action_pressed("right"):
+		try_turn(Vector2.RIGHT)
 
 
-	if Input.is_action_just_pressed("down"):
-		if not last_direction == "up":
-			next_direction = "down"
-
-	if Input.is_action_just_pressed("left"):
-		if not last_direction == "right":
-			next_direction = "left"
-
-
-	if Input.is_action_just_pressed("right"):
-		if not last_direction == "left":
-			next_direction = "right"
+func try_turn(direction: Vector2) -> void:
+	if direction != -last_direction:
+		next_direction = direction
