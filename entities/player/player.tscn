@@ -21,4 +21,4 @@ texture = ExtResource("1_abrql")
 [node name="BodyParts" type="Node2D" parent="." unique_id=2106890618]
 
 [node name="MoveTimer" type="Timer" parent="." unique_id=474981877]
-wait_time = 0.5
+wait_time = 0.3

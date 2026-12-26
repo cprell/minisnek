@@ -7,8 +7,8 @@ enum SnakeSpeed {SLOW, NORMAL, FAST, OHBOY}
 const SPEED_VALUES = {
 	SnakeSpeed.SLOW: 0.75,
 	SnakeSpeed.NORMAL: 1.00,
-	SnakeSpeed.FAST: 1.25,
-	SnakeSpeed.OHBOY: 2.00
+	SnakeSpeed.FAST: 1.50,
+	SnakeSpeed.OHBOY: 2.50
 }
 
 var snake_speed: SnakeSpeed = SnakeSpeed.NORMAL

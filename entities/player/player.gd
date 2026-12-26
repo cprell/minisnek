@@ -25,6 +25,7 @@ signal moved
 
 func _ready() -> void:
 	move_timer.timeout.connect(move)
+	move_timer.wait_time = move_timer.wait_time / LoadAndSaveSettings.SPEED_VALUES[LoadAndSaveSettings.snake_speed]
 	move_timer.start()
 	
 	add_part(head.position - Vector2(16.0, 0))
