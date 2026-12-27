@@ -12,7 +12,10 @@ func _ready() -> void:
 	level_1.pressed.connect(_on_level_1_pressed)
 	level_2.pressed.connect(_on_level_2_pressed)
 	settings.pressed.connect(_on_settings_pressed)
-	exit_game.pressed.connect(_on_exit_game_pressed)
+	if not OS.has_feature("web"):
+		exit_game.pressed.connect(_on_exit_game_pressed)
+	else:
+		exit_game.hide()
 
 	level_1.grab_focus_silent()
 
