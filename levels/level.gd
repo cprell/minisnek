@@ -10,6 +10,9 @@ const WIDTH: int = 320
 const HEIGHT: int = 192
 const OFFSET: int = 8
 const CELL_SIZE: int = 16
+const NO_CELL := Vector2i(-1, -1)
+
+var player_cells: Vector2i
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,25 +23,50 @@ func _ready() -> void:
 	
 	spawn_apple()
 
-# TODO: Spawn apple anywhere except the snake and the "forbidden" tiles
+
 func spawn_apple():
 	apple = apple_scene.instantiate()
-	move_apple()
 	add_child(apple)
+	move_apple()
 
 
 func move_apple():
-	@warning_ignore("integer_division")
-	var field_count_x = WIDTH / CELL_SIZE
-	@warning_ignore("integer_division")
-	var field_count_y = HEIGHT / CELL_SIZE
-	var field_nr_x = randi() % field_count_x
-	var field_nr_y = randi() % field_count_y
-	apple.position.x = OFFSET + CELL_SIZE * field_nr_x
-	apple.position.y = OFFSET + CELL_SIZE * field_nr_y
+	var cell := find_free_cell()
+	if cell == NO_CELL:
+		return
+	apple.position = Vector2(cell * CELL_SIZE) + Vector2(OFFSET, OFFSET)
 
 
 func _on_player_moved():
 	if apple.global_position.is_equal_approx(player.head.global_position):
 		player.grow_after_eating()
 		move_apple()
+		
+
+func position_to_cell(pos: Vector2) -> Vector2i:
+	return Vector2i(pos / CELL_SIZE)
+
+
+func find_free_cell() -> Vector2i:
+	# gather occupied cells
+	var occupied: Array[Vector2i] = player.gap_cells.duplicate()
+	occupied.append(position_to_cell(player.head.global_position))
+	for part in player.snake_parts:
+		occupied.append(position_to_cell(part.global_position))
+
+	@warning_ignore("integer_division")
+	var columns: int = WIDTH / CELL_SIZE
+	@warning_ignore("integer_division")
+	var rows: int = HEIGHT / CELL_SIZE
+
+	# gather free cells
+	var free_cells: Array[Vector2i] = []
+	for x in columns:
+		for y in rows:
+			var cell := Vector2i(x, y)
+			if cell not in occupied:
+				free_cells.append(cell)
+
+	if free_cells.is_empty():
+		return NO_CELL
+	return free_cells.pick_random()
