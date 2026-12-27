@@ -1,5 +1,7 @@
 # Minisnek
 
+TODO: Cleanup and goal 2
+
 ## Goals
 1) Build a reusable main menu to iterate upon in the future in other projects
 - keep it generic as much as possible
