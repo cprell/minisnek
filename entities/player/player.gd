@@ -27,6 +27,7 @@ var board_height: int
 var gap_cells: Array[Vector2i]
 
 signal moved
+signal died
 
 
 func _ready() -> void:
@@ -117,6 +118,10 @@ func move() -> void:
 		tail.texture = body_sprite
 		tail.rotation = to_front.angle()
 		tail.flip_v = to_front.x < 0
+
+	for part in snake_parts:
+		if part.position.is_equal_approx(head.position):
+			died.emit()
 
 
 func get_corner_rotation(from: Vector2, to: Vector2) -> float:

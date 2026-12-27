@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dmua74hwl6t0t" path="res://entities/player/snek_eck.png" id="4_8fjmc"]
 
 [node name="Player" type="Node2D" unique_id=2138931042 node_paths=PackedStringArray("move_timer", "body_parts", "head")]
+process_mode = 1
 script = ExtResource("1_sglur")
 move_timer = NodePath("MoveTimer")
 body_part_scene = ExtResource("3_sglur")

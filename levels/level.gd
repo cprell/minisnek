@@ -4,6 +4,11 @@ extends Node2D
 @export var spawn: Marker2D
 @export var apple_scene: PackedScene
 @export var gaps: TileMapLayer
+@export var game_over_hud: CanvasLayer
+@export var move_sound: AudioStreamPlayer
+@export var eat_sound: AudioStreamPlayer
+@export var game_over_sound: AudioStreamPlayer
+
 var apple: Sprite2D
 
 const WIDTH: int = 320
@@ -13,6 +18,7 @@ const CELL_SIZE: int = 16
 const NO_CELL := Vector2i(-1, -1)
 
 var player_cells: Vector2i
+var player_dead: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +26,7 @@ func _ready() -> void:
 	player.board_width = WIDTH
 	player.board_height = HEIGHT
 	player.gap_cells = gaps.get_used_cells()
+	player.died.connect(_on_player_died)
 	
 	spawn_apple()
 
@@ -40,7 +47,10 @@ func move_apple():
 func _on_player_moved():
 	if apple.global_position.is_equal_approx(player.head.global_position):
 		player.grow_after_eating()
+		eat_sound.play()
 		move_apple()
+	else:
+		move_sound.play()
 		
 
 func position_to_cell(pos: Vector2) -> Vector2i:
@@ -70,3 +80,22 @@ func find_free_cell() -> Vector2i:
 	if free_cells.is_empty():
 		return NO_CELL
 	return free_cells.pick_random()
+
+
+func _on_player_died():
+	game_over_sound.play()
+	get_tree().paused = true
+	game_over_hud.show()
+	player_dead = true
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("retry"):
+		if player_dead:
+			player_dead = false
+			game_over_hud.hide()
+			get_tree().paused = false
+			get_tree().reload_current_scene()
+
+	if Input.is_action_just_pressed("exit_to_main_menu"):
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://ui/main_menu/main_menu.tscn")

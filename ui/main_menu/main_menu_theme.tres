@@ -2,7 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://c1dhiwin6yadu" path="res://shared/fonts/monogram.ttf" id="1_gh2c2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_406qh"]
+bg_color = Color(0.18397933, 0.41698143, 0.5956518, 1)
+
 [resource]
 default_font = ExtResource("1_gh2c2")
 default_font_size = 16
+Label/styles/normal = SubResource("StyleBoxFlat_406qh")
 VBoxContainer/constants/separation = 0
