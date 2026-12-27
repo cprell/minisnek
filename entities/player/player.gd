@@ -23,6 +23,9 @@ var grow: bool = false
 var board_width: int
 var board_height: int
 
+# e.g. Gaps[(8, 6), (9, 6), (9, 7), (8, 7)]
+var gap_cells: Array[Vector2i]
+
 signal moved
 
 
@@ -43,19 +46,30 @@ func add_part(pos: Vector2):
 	snake_parts.append(part)
 
 
+func move_head():
+	head.position += next_direction * CELL_SIZE
+	head.global_position.x = fposmod(head.global_position.x, board_width)
+	head.global_position.y = fposmod(head.global_position.y, board_height)
+
+
 func move() -> void:
 	var free_position: Vector2 = head.position
 	var old_direction: Vector2 = last_direction
 	last_direction = next_direction
 
 	# head
-	head.position += next_direction * CELL_SIZE
 
-	# optional wrap
+	# move head + wrapping and skipping
+
+	move_head()
+	var field_number = Vector2i(head.global_position / CELL_SIZE)
 	
-	head.global_position.x = fposmod(head.global_position.x, board_width)
-	head.global_position.y = fposmod(head.global_position.y, board_height)
-		
+	while field_number in gap_cells:
+		head.position += next_direction * CELL_SIZE
+		head.global_position.x = fposmod(head.global_position.x, board_width)
+		head.global_position.y = fposmod(head.global_position.y, board_height)
+		field_number = Vector2i(head.global_position / CELL_SIZE)
+
 
 	head.rotation = next_direction.angle()
 	if next_direction == Vector2.LEFT:
