@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ce3oonma0nen"]
+
+[ext_resource type="Texture2D" uid="uid://lmdc3o1xwxpc" path="res://entities/apple/apple.png" id="1_s878l"]
+
+[node name="Apple" type="Sprite2D" unique_id=1594086110]
+texture = ExtResource("1_s878l")

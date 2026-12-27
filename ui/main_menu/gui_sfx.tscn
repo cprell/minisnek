@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://by0grlrwatew3"]
+
+[ext_resource type="AudioStream" uid="uid://b077540gdns7k" path="res://ui/main_menu/sfx/click_002.ogg" id="1_ykygt"]
+[ext_resource type="AudioStream" uid="uid://dascrty7ib5am" path="res://ui/main_menu/sfx/click_003.ogg" id="2_qvehl"]
+[ext_resource type="AudioStream" uid="uid://cwcty5jataxpo" path="res://ui/main_menu/sfx/click_001.ogg" id="3_s0d5v"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v7iu3"]
+random_pitch = 1.3348398
+streams_count = 2
+stream_0/stream = ExtResource("1_ykygt")
+stream_1/stream = ExtResource("2_qvehl")
+
+[node name="Node" type="Node" unique_id=433982860]
+
+[node name="Select" type="AudioStreamPlayer" parent="." unique_id=744321527]
+stream = SubResource("AudioStreamRandomizer_v7iu3")
+volume_db = -6.0
+bus = &"GUI SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=243790991]
+stream = ExtResource("3_s0d5v")
+volume_db = -6.0
+bus = &"GUI SFX"
